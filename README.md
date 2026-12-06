@@ -1,6 +1,6 @@
 # TG Forward Bot
 
-[中文文档](./README.zh-CN.md)
+
 
 A Telethon-based Telegram message forwarding tool with a **Bot + UserBot** dual-client architecture. Supports link parsing, historical message sync, real-time monitoring, and multi-strategy graceful degradation.
 
