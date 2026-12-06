@@ -1,0 +1,49 @@
+# Telegram API 配置（从 https://my.telegram.org 获取）
+api_id: 31560471
+api_hash: "bd8d1ee3f27cbbcdf9115ccff0bb8150"
+
+# Bot Token（从 @BotFather 获取）
+bot_token: "9098246864:AAHE7U46AaIwhiNHEw_Smu9Xj7dc36ULmE8"
+
+# UserBot 手机号配置（国际格式，如 +8613800138000）
+# 支持单个手机号（兼容旧版）：
+# phone: "+8613800138000"
+# 或按优先级顺序配置多个 UserBot（遇到私有群时将按从上到下的顺序依次探测）：
+phones:
+  
+  - "+917088147187"
+
+# 管理员 Telegram User ID 列表
+admin_ids:
+  - 8960992867
+
+# 限流配置
+rate_limit:
+  batch_size: 100 # 每批获取消息数
+  forward_interval: [1, 2] # 每条转发间隔范围（秒）
+  batch_pause_every: 50 # 每转发N条后休息
+  batch_pause_time: [30, 60] # 休息时间范围（秒）
+  flood_wait_multiplier: 2 # FloodWait后间隔翻倍系数
+  max_flood_wait: 300 # 最大等待时间（秒），超过则暂停并通知
+
+# 传输性能调优（下载+上传链路）
+transfer:
+  enable_fast_transfer: true # 是否启用 FastTelethon 多连接并发传输加速
+  fast_download_connections: 4 # 下载并发连接数（推荐 4-8，UserBot 拉流）
+  fast_upload_connections: 4 # 上传并发连接数（推荐 3-4，Bot 传输）
+  fast_transfer_connections: 4 # 兼容兜底并发连接数（未单独指定时生效）
+  fast_transfer_min_size_mb: 10 # 启用多连接的最小文件体积（低于此值走原生传输）
+  album_download_concurrency: 3 # 相册并发下载数（建议 2-4）
+  upload_part_size_kb: 512 # 上传分片大小，范围 32-512
+  download_part_size_kb: 512 # 下载分片大小，范围 32-512（部分 Telethon 版本可能忽略）
+
+# 是否允许非管理员使用链接解析
+allow_public_resolve: true
+
+# 私聊解析返回消息时，是否在文字末尾嵌入原消息来源链接（格式：[Source Link](url)）
+append_source_link: true
+
+send_mirror_group_id: -5307926770
+
+monitor_mirror_group_ids:
+  - -5307926770
